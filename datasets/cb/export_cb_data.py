@@ -3,7 +3,7 @@ from fastapi.staticfiles import StaticFiles
 import requests
 import pandas as pd
 import json
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, HTMLResponse
 from parse_json import parse_to_csv, write_raw_json, create_graphic
 import os
 from pathlib import Path
@@ -49,8 +49,8 @@ def export_deposit_interest(y1: int, y2: int):
     else:
         print('Данные уже есть! открываю локальную копию')
 
-    create_graphic(str(csv_path))
-    return FileResponse(str(index_path))
+    html_chart = create_graphic(str(csv_path))
+    return HTMLResponse(content=html_chart)
         
 
 #2) Средневзвешенная ставка по ипотечным жилищным кредитам, предоставленным физическим лицам-резидентам
@@ -71,8 +71,8 @@ def export_mortgage_interest(y1:int, y2:int):
     else:
         print('Данные уже есть! открываю локальную копию')
 
-    create_graphic(str(csv_path))
-    return FileResponse(str(index_path))
+    html_chart = create_graphic(str(csv_path))
+    return HTMLResponse(content=html_chart)
      
         
     
@@ -96,8 +96,8 @@ def export_credit_interest(y1:int, y2:int):
     else:
         print('Данные уже есть! открываю локальную копию')
 
-    create_graphic(str(csv_path))
-    return FileResponse(str(index_path))
+    html_chart = create_graphic(str(csv_path))
+    return HTMLResponse(content=html_chart)
         
 
 
@@ -120,8 +120,8 @@ def export_credit_debt(y1:int, y2:int):
     else:
         print('Данные уже есть! открываю локальную копию')
 
-    create_graphic(str(csv_path))
-    return FileResponse(str(index_path))
+    html_chart = create_graphic(str(csv_path))
+    return HTMLResponse(content=html_chart)
         
 
 #41) Просроченная задолженность по кредитам, предоставленным физическим лицам-резидентам
@@ -143,8 +143,8 @@ def export_credit_overdue_debt(y1:int,y2:int):
     else:
         print('Данные уже есть! открываю локальную копию')
 
-    create_graphic(str(csv_path))
-    return FileResponse(str(index_path))
+    html_chart = create_graphic(str(csv_path))
+    return HTMLResponse(content=html_chart)
 
         
 
