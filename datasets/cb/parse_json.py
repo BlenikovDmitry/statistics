@@ -44,5 +44,6 @@ def create_graphic(path):
     df['Вид'] = df['Вид'].str.replace('\'', '')
     df['Значение'] = df['Значение'].astype(float)
     fig = px.line(df, x = 'Период', y = 'Значение',color='Вид', markers=True, title = 'Динамика процентных ставок')
-    fig.show()
+    # Возвращаем легкий HTML с подключением plotly.js по CDN вместо fig.show()
+    return fig.to_html(full_html=True, include_plotlyjs='cdn')
 
