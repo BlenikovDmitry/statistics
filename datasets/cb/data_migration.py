@@ -1,6 +1,6 @@
 import pandas as pd
 from pathlib import Path
-from sqlalchemy import create_engine
+from sqlalchemy import create_engine, text
 
 '''
 пробегаемся по всем директориям +
@@ -18,7 +18,7 @@ def migrate_from_csv_to_db(root, tablename):
             df.to_sql(
                 name=tablename,
                 con=engine,
-                if_exists="replace",
+                if_exists="append",
                 index=False,
                 chunksize=1000,
                 method="multi",)
@@ -26,7 +26,15 @@ def migrate_from_csv_to_db(root, tablename):
 
 engine = create_engine("sqlite:///database.db", echo=False)
 
-root = Path.cwd() / "credit"
+with engine.begin() as eng:
+    eng.execute(text("DELETE FROM credit"))
+    eng.execute(text("DELETE FROM credit_debt"))
+    eng.execute(text("DELETE FROM credit_overdue_debt"))
+    eng.execute(text("DELETE FROM deposit"))
+    eng.execute(text("DELETE FROM mortgage"))
+    print("Таблицы очищены")
+
+root = Path.cwd() / "credit"    
 migrate_from_csv_to_db(root, 'credit')
 
 
